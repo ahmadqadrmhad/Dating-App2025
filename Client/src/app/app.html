@@ -1,0 +1,16 @@
+<div class="card bg-base-100 w-1/2 mx-auto p-10 mt-10 shadow-xl">
+<h1 class ="text-2xl font-bold mb-4 text-red-600 font-stretch-95%"> {{title()}} </h1>
+
+<ul class="list">
+    @for (member of members(); track members()) 
+    {
+        <li class="list-col-wrap items-center">
+            <img src="/user.png" alt="avatar" class="size-12 rounded-b-box">
+            <div>
+                {{member.displayName}}
+            </div>
+        </li>
+    }
+</ul>
+</div>
+
