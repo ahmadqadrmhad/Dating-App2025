@@ -4,15 +4,15 @@ using System.Linq;
 using System.Threading.Tasks;
 using DatingAppApi.Data;
 using DatingAppApi.Entites;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SQLitePCL;
 
 namespace DatingAppApi.Controllers
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class MembersController(AppDbContext context) : ControllerBase
+ 
+    public class MembersController(AppDbContext context) : BaseApiController
     {
         [HttpGet]
         public async Task<ActionResult<IReadOnlyList<AppUser>>> GetMembers()
@@ -20,7 +20,7 @@ namespace DatingAppApi.Controllers
             var members = await context.Users.ToListAsync();
             return members;
         }
-        
+        [Authorize]
         [HttpGet("{id}")]
         public async Task< ActionResult<AppUser> >GetMember(string id)
         {
